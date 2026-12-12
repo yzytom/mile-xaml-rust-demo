@@ -25,8 +25,3 @@ windows = { version = "0.58", features = [
 [[bin]]
 name = "demo"
 path = "src/demo.rs"
-
-#[[bin]]
-#name = "xbf-gen"
-#path = "src/xbf_gen.rs"
-#required-features = ["xaml-tools"]
