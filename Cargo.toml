@@ -2,6 +2,7 @@
 name = "mile-xaml-rust-demo"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [features]
 # 仅供 xbf-gen 使用的绑定，只有启用该 feature 时才参与解析
