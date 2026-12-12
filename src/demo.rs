@@ -1,10 +1,10 @@
-// #![windows_subsystem = "windows"] // 调试通过后取消注释，隐藏控制台窗口
+#![windows_subsystem = "windows"] // 隐藏控制台窗口（调试输出将不可见）
 
 use std::ffi::c_void;
 use std::mem;
 use std::sync::atomic::{AtomicPtr, AtomicU32, Ordering};
 
-use windows::Win32::Foundation::{HMODULE, HWND, RPC_E_CHANGED_MODE};
+use windows::Win32::Foundation::{HINSTANCE, HMODULE, HWND, RPC_E_CHANGED_MODE};
 use windows::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress, LoadLibraryW};
 use windows::Win32::System::WinRT::{RO_INIT_SINGLETHREADED, RoInitialize, RoUninitialize};
 
@@ -34,7 +34,7 @@ impl MileXaml {
         let module = LoadLibraryW(w!("Mile.Xaml.dll"))?;
         dbg!(module);
         let get = |name: PCSTR| -> windows::core::Result<unsafe extern "system" fn() -> isize> {
-            GetProcAddress(module, name).ok_or_else(Error::from_win32)
+            GetProcAddress(module, name).ok_or_else(Error::from_thread)
         };
 
         Ok(Self {
@@ -279,7 +279,7 @@ fn main() -> windows::core::Result<()> {
                     w!("Mile.Xaml Rust Demo"),
                     MB_ICONERROR,
                 );
-                return Err(Error::from_win32());
+                return Err(Error::from_thread());
             }
         };
 
@@ -298,7 +298,7 @@ fn main() -> windows::core::Result<()> {
             600,
             None,
             None,
-            hinstance,
+            Some(HINSTANCE(hinstance.0)),
             None,
         )?;
 

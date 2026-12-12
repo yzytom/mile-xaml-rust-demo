@@ -4,16 +4,8 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 
-[features]
-# 仅供 xbf-gen 使用的绑定，只有启用该 feature 时才参与解析
-xaml-tools = [
-#    "windows/UI_Xaml_Markup",
-    "windows/Storage_Streams",
-    "windows/Win32_System_Com",
-]
-
 [dependencies]
-windows = { version = "0.58", features = [
+windows = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_System_LibraryLoader",
     "Win32_UI_WindowsAndMessaging",
